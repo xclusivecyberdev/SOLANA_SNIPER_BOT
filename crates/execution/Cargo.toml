@@ -1,0 +1,33 @@
+[package]
+name = "execution"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+core-types = { path = "../core-types" }
+core-config = { path = "../core-config" }
+core-storage = { path = "../core-storage" }
+core-pricing = { path = "../core-pricing" }
+core-crypto = { path = "../core-crypto" }
+core-telemetry = { path = "../core-telemetry" }
+chain-solana = { path = "../chain-solana" }
+
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+chrono = { workspace = true }
+rust_decimal = { workspace = true }
+reqwest = { workspace = true }
+solana-sdk = { workspace = true }
+solana-client = { workspace = true }
+solana-transaction-status = { workspace = true }
+spl-token = { workspace = true }
+spl-associated-token-account = { workspace = true }
+bs58 = { workspace = true }
+uuid = { workspace = true }
+parking_lot = { workspace = true }
+base64 = "0.22"
+bincode = "1"

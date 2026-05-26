@@ -1,0 +1,222 @@
+# Solana Sniper Bot — v3 Configuration
+# Copy this file and fill in your actual values.
+# Sections marked with [HOT-RELOAD] can be changed at runtime via /api/hot-reload.
+# Other sections require a restart.
+
+[bot]
+# Modes: "dry" (no submissions), "shadow" (0.0001 SOL), "live" (real capital)
+# NEVER start on "live" until dry + shadow stages pass
+mode = "dry"
+log_level = "info"
+data_dir = "data"
+heartbeat_interval_secs = 10
+# Set this to your main Phantom wallet address for withdraw defaults
+main_wallet_address = ""
+
+[wallet]
+encrypted_key_path = "data/wallet.enc"
+# For headless/VPS: point to a file with mode 0400 containing just the passphrase
+# passphrase_file = "/etc/sniper/passphrase"
+
+[rpc]
+# Primary: Helius LaserStream gRPC
+yellowstone_endpoint = "https://mainnet.helius-rpc.com:443"
+yellowstone_token = ""  # YELLOWSTONE_TOKEN env var also works
+
+max_consecutive_errors = 3
+cooldown_secs = 60
+heartbeat_interval_secs = 30
+staleness_threshold_secs = 30
+
+[[rpc.providers]]
+name = "helius"
+http_url = "https://mainnet.helius-rpc.com"
+token = ""  # HELIUS_API_KEY env var
+weight = 3
+
+[[rpc.providers]]
+name = "shyft"
+http_url = "https://rpc.shyft.to"
+token = ""
+weight = 2
+
+[[rpc.providers]]
+name = "triton"
+http_url = "https://superfast-rpc.triton.one"
+token = ""
+weight = 1
+
+[jito]
+enabled = true
+block_engine_url = "https://amsterdam.mainnet.block-engine.jito.wtf"
+base_tip_lamports = 100_000
+dynamic_multiplier = 1.5
+emergency_multiplier = 5.0
+min_tip_lamports = 50_000
+max_tip_lamports = 5_000_000
+
+[priority_fee]
+base_microlamports = 50_000
+percentile_target = 90
+emergency_multiplier = 10.0
+recent_slots_window = 50
+
+[telegram]
+enabled = false
+bot_token = ""  # TELEGRAM_BOT_TOKEN env var also works
+chat_id = 0     # TELEGRAM_CHAT_ID env var also works
+
+[notifications]
+on_buy = true
+on_sell = true
+on_threat_score_above = 60
+on_error = true
+on_kill_switch = true
+
+# ── Strategies [HOT-RELOAD] ───────────────────────────────────────────────────
+
+[strategies.pump_launch]
+enabled = false  # Enable only after shadow testing
+position_size_usd = "25.00"
+max_concurrent_positions = 3
+daily_sol_loss_limit = "1.0"
+max_buys_per_hour = 10
+pre_buy_stall_sell = true
+
+[strategies.pump_migration]
+enabled = false
+position_size_usd = "25.00"
+max_concurrent_positions = 3
+daily_sol_loss_limit = "1.0"
+max_buys_per_hour = 10
+pre_buy_stall_sell = true
+
+[strategies.pump_late_curve]
+enabled = false
+position_size_usd = "15.00"
+max_concurrent_positions = 2
+daily_sol_loss_limit = "0.5"
+max_buys_per_hour = 5
+pre_buy_stall_sell = false
+
+[strategies.letsbonk_launch]
+enabled = false
+position_size_usd = "20.00"
+max_concurrent_positions = 2
+daily_sol_loss_limit = "0.5"
+max_buys_per_hour = 5
+pre_buy_stall_sell = false
+
+[strategies.raydium_new_pool]
+enabled = false
+position_size_usd = "20.00"
+max_concurrent_positions = 2
+daily_sol_loss_limit = "0.5"
+max_buys_per_hour = 5
+pre_buy_stall_sell = false
+
+[strategies.wallet_copy]
+enabled = false
+position_size_usd = "20.00"
+max_concurrent_positions = 3
+daily_sol_loss_limit = "1.0"
+max_buys_per_hour = 10
+pre_buy_stall_sell = false
+
+[strategies.conviction]
+enabled = false
+position_size_usd = "50.00"
+max_concurrent_positions = 2
+daily_sol_loss_limit = "1.0"
+max_buys_per_hour = 5
+pre_buy_stall_sell = false
+
+# ── Exit [HOT-RELOAD] ─────────────────────────────────────────────────────────
+
+[exit]
+hard_stop_loss_pct = "-40"
+safety_floor_activation_pct = "25"
+safety_floor_level_pct = "20"
+time_based_exit_minutes = 90
+time_based_exit_min_pnl_pct = "-10"
+time_based_exit_max_pnl_pct = "20"
+
+# Laddered take-profits (moonbag = 25% held forever)
+[[exit.tp_tiers]]
+trigger_multiplier = "2.0"
+sell_pct = "0.25"
+
+[[exit.tp_tiers]]
+trigger_multiplier = "3.0"
+sell_pct = "0.25"
+
+[[exit.tp_tiers]]
+trigger_multiplier = "5.0"
+sell_pct = "0.25"
+
+# Profit-lock floors
+[[exit.profit_lock_floors]]
+peak_trigger_pct = "60"
+floor_pct = "40"
+
+[[exit.profit_lock_floors]]
+peak_trigger_pct = "100"
+floor_pct = "75"
+
+[[exit.profit_lock_floors]]
+peak_trigger_pct = "150"
+floor_pct = "120"
+
+[[exit.profit_lock_floors]]
+peak_trigger_pct = "220"
+floor_pct = "180"
+
+# ── Threat engine [HOT-RELOAD] ────────────────────────────────────────────────
+
+[threat_engine]
+enable_social_signal = false
+
+[threat_engine.signal_weights]
+dev_wallet = 35
+top_holder = 25
+liquidity_pool = 20
+tx_pattern = 15
+bonding_curve = 10
+activity_freeze = 12
+social_decay = 5
+
+[threat_engine.action_thresholds]
+reduce_25_pct_score = 31
+reduce_50_pct_score = 60
+reduce_75_pct_score = 80
+immediate_exit_score = 90
+
+[threat_engine.activity_freeze_seconds_by_age]
+young_freeze_seconds = 20
+mid_freeze_seconds = 12
+old_freeze_seconds = 6
+
+# ── Safety [HOT-RELOAD] ───────────────────────────────────────────────────────
+
+[safety]
+top10_concentration_pct_under30s = "55"
+top10_concentration_pct_30s_2m = "50"
+top10_concentration_pct_2m_10m = "40"
+top10_concentration_pct_10m_plus = "30"
+min_liquidity_sol = "5"
+max_bonding_curve_pct = "80"
+max_price_impact_pct = "3"
+min_position_usd = "10"
+go_plus_enabled = true
+go_plus_timeout_ms = 50
+max_deployer_single_wallet_supply_pct = "15"
+min_deployer_sol_balance = "0.05"
+tx_velocity_window_seconds = 120
+tx_velocity_max_buyers = 200
+
+# ── Session limits [HOT-RELOAD] ───────────────────────────────────────────────
+
+[session]
+daily_loss_limit_sol = "2.0"
+# profit_target_sol = "5.0"
+peak_drawdown_guard_pct = "30"

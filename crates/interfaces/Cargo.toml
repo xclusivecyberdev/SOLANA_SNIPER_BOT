@@ -1,0 +1,35 @@
+[package]
+name = "interfaces"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+core-types = { path = "../core-types" }
+core-config = { path = "../core-config" }
+core-storage = { path = "../core-storage" }
+core-pricing = { path = "../core-pricing" }
+core-telemetry = { path = "../core-telemetry" }
+execution = { path = "../execution" }
+threat-engine = { path = "../threat-engine" }
+
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+chrono = { workspace = true }
+rust_decimal = { workspace = true }
+uuid = { workspace = true }
+
+# HTTP + WebSocket
+axum = { workspace = true }
+axum-extra = { workspace = true }
+tower = { workspace = true }
+tower-http = { workspace = true }
+tokio-tungstenite = { workspace = true }
+
+# Telegram
+teloxide = { workspace = true }
+
+solana-sdk = { workspace = true }

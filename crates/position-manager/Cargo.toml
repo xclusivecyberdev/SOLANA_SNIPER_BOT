@@ -1,0 +1,25 @@
+[package]
+name = "position-manager"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+core-types = { path = "../core-types" }
+core-config = { path = "../core-config" }
+core-storage = { path = "../core-storage" }
+core-pricing = { path = "../core-pricing" }
+core-telemetry = { path = "../core-telemetry" }
+execution = { path = "../execution" }
+threat-engine = { path = "../threat-engine" }
+
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+chrono = { workspace = true }
+rust_decimal = { workspace = true }
+rust_decimal_macros = { workspace = true }
+solana-sdk = { workspace = true }
+uuid = { workspace = true }

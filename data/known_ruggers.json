@@ -1,0 +1,17 @@
+[
+  {
+    "address": "TSLvdd1pWpHVjahSpsvCXUbgwsL3JAcvokwaKt1eokM",
+    "label": "known_pump_rugger_1",
+    "rug_count": 12
+  },
+  {
+    "address": "orcACRJYTFjTeo2pV8TfYRTpmqfoYgbVi9GeANXTCc8",
+    "label": "known_pump_rugger_2",
+    "rug_count": 7
+  },
+  {
+    "address": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+    "label": "known_drain_deployer",
+    "rug_count": 3
+  }
+]

@@ -1,0 +1,35 @@
+[package]
+name = "sniper-bot"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "sniper"
+path = "src/main.rs"
+
+[dependencies]
+core-types = { path = "../crates/core-types" }
+core-config = { path = "../crates/core-config" }
+core-crypto = { path = "../crates/core-crypto" }
+core-storage = { path = "../crates/core-storage" }
+core-pricing = { path = "../crates/core-pricing" }
+core-telemetry = { path = "../crates/core-telemetry" }
+chain-solana = { path = "../crates/chain-solana" }
+safety = { path = "../crates/safety" }
+threat-engine = { path = "../crates/threat-engine" }
+execution = { path = "../crates/execution" }
+position-manager = { path = "../crates/position-manager" }
+strategies = { path = "../crates/strategies" }
+interfaces = { path = "../crates/interfaces" }
+ops = { path = "../crates/ops" }
+
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+chrono = { workspace = true }
+rust_decimal = { workspace = true }
+solana-sdk = { workspace = true }
+solana-client = { workspace = true }
+uuid = { workspace = true }

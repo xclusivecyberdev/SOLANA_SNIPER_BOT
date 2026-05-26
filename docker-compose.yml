@@ -1,0 +1,37 @@
+version: "3.9"
+
+services:
+  bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sniper-bot
+    restart: unless-stopped
+    environment:
+      - YELLOWSTONE_TOKEN=${YELLOWSTONE_TOKEN}
+      - HELIUS_API_KEY=${HELIUS_API_KEY}
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
+      - RUST_LOG=${RUST_LOG:-info}
+    volumes:
+      - ./data:/app/data        # wallet.enc, sniper.db, heartbeat
+      - ./config.toml:/app/config.toml:ro
+    ports:
+      - "3030:3030"             # HTTP API + WebSocket
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3030/api/status"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    container_name: sniper-web
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    depends_on:
+      - bot

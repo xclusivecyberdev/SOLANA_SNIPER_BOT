@@ -1,0 +1,34 @@
+[package]
+name = "chain-solana"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+core-types = { path = "../core-types" }
+core-config = { path = "../core-config" }
+core-telemetry = { path = "../core-telemetry" }
+
+tokio = { workspace = true }
+tokio-stream = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+chrono = { workspace = true }
+rust_decimal = { workspace = true }
+reqwest = { workspace = true }
+parking_lot = { workspace = true }
+dashmap = { workspace = true }
+
+solana-sdk = { workspace = true }
+solana-client = { workspace = true }
+solana-transaction-status = { workspace = true }
+solana-account-decoder = { workspace = true }
+spl-token = { workspace = true }
+spl-associated-token-account = { workspace = true }
+borsh = { workspace = true }
+bs58 = { workspace = true }
+
+yellowstone-grpc-client = { workspace = true }
+yellowstone-grpc-proto = { workspace = true }

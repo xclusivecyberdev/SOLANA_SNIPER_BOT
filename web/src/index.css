@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    @apply bg-surface text-gray-200 font-mono antialiased;
+    margin: 0;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-surface-2; }
+  ::-webkit-scrollbar-thumb { @apply bg-border rounded; }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface-2 border border-border rounded-lg;
+  }
+  .badge-green  { @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-900/40 text-green-400 border border-green-800/50; }
+  .badge-yellow { @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-yellow-900/40 text-yellow-400 border border-yellow-800/50; }
+  .badge-orange { @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-orange-900/40 text-orange-400 border border-orange-800/50; }
+  .badge-red    { @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-red-900/40 text-red-400 border border-red-800/50; }
+  .badge-gray   { @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-800 text-gray-400 border border-gray-700; }
+  .badge-brand  { @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-purple-900/40 text-purple-400 border border-purple-800/50; }
+}
